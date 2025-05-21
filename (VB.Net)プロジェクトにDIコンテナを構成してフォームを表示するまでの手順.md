@@ -13,6 +13,21 @@ Framework: Net9.0
 
 ---
 
+## 構成図
+```
+/myapp
+├── /Controllers      # コントローラー（リクエスト処理）※今回無
+├── /Models           # モデル（データ管理）
+│   └── CustomSettings.vb
+├── /Views            # ビュー（UI表示）
+│   ├── Form1.vb
+│   └── Form2.vb
+├── /Services         # ビジネスロジック（サービス層）※今回無
+├── /Config           # 設定ファイル（環境設定など）
+│   └── appsettings.json
+└── Program.vb        # アプリケーションのエントリーポイント
+```
+
 ## 手順  
 1.  NuGetパッケージの追加
 2.  `Sub Main()` メソッドを実装した `Program.vb` スタートアップオブジェクトファイルの作成
@@ -216,4 +231,3 @@ End Class
 ```
 
 ---
-
