@@ -1,6 +1,7 @@
 2025/05/21 記載
-## `.NET 9` では、`System.Configuration.ConfigurationManager` の代替として **`Microsoft.Extensions.Configuration`** を使用するのが推奨されています。  
-## これは、**.NET Core 以降のクロスプラットフォーム環境** に適した設定管理ライブラリです。
+`.NET 9` では、`System.Configuration.ConfigurationManager` の代替として  
+**`Microsoft.Extensions.Configuration`** を使用するのが推奨されています。  
+これは、**.NET Core 以降のクロスプラットフォーム環境** に適した設定管理ライブラリです。
 
 ---
 
