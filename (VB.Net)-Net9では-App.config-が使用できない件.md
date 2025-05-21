@@ -1,10 +1,10 @@
 2025/05/21 記載
-# `.NET 9` では、`System.Configuration.ConfigurationManager` の代替として **`Microsoft.Extensions.Configuration`** を使用するのが推奨されています。  
-# これは、**.NET Core 以降のクロスプラットフォーム環境** に適した設定管理ライブラリです。
+## `.NET 9` では、`System.Configuration.ConfigurationManager` の代替として **`Microsoft.Extensions.Configuration`** を使用するのが推奨されています。  
+## これは、**.NET Core 以降のクロスプラットフォーム環境** に適した設定管理ライブラリです。
 
 ---
 
-## **1. `Microsoft.Extensions.Configuration` の導入**
+### **1. `Microsoft.Extensions.Configuration` の導入**
 まず、以下の NuGet パッケージをインストールします。
 
 ```sh
@@ -16,8 +16,8 @@ dotnet add package Microsoft.Extensions.DependencyInjection
 
 ---
 
-## **2. `IConfiguration` を使用した設定の読み込み**
-### **App.config の代替**
+### **2. `IConfiguration` を使用した設定の読み込み**
+#### **App.config の代替**
 `.NET 9` では、`appsettings.json` を使用するのが一般的です。
 
 #### **appsettings.json の例**
@@ -50,7 +50,7 @@ End Module
 
 ---
 
-## **3. `IConfiguration` を DIコンテナに登録**
+### **3. `IConfiguration` を DIコンテナに登録**
 ```vb.net
 Imports Microsoft.Extensions.Configuration
 Imports Microsoft.Extensions.DependencyInjection
@@ -82,7 +82,7 @@ End Module
 
 ---
 
-## **4. `IConfiguration` の主なメソッド**
+### **4. `IConfiguration` の主なメソッド**
 | メソッド | 説明 |
 |----------|------|
 | `GetValue<T>(String)` | 指定したキーの値を取得し、型 `T` に変換 |
@@ -103,14 +103,14 @@ Dim dbSettings As IConfigurationSection = configuration.GetSection("DatabaseSett
 
 ---
 
-# **appsettings.json の設定例**
+## **appsettings.json の設定例**
 
 以下は、**appsettings.json の設定例**です。  
 このファイルは、**アプリケーションの設定情報を管理**するために使用されます。
 
 ---
 
-## **1. 基本的な設定**
+### **1. 基本的な設定**
 ```json
 {
   "ApplicationName": "MyVBApp",
@@ -123,7 +123,7 @@ Dim dbSettings As IConfigurationSection = configuration.GetSection("DatabaseSett
 
 ---
 
-## **2. データベース接続情報**
+### **2. データベース接続情報**
 ```json
 {
   "ConnectionStrings": {
@@ -137,7 +137,7 @@ Dim dbSettings As IConfigurationSection = configuration.GetSection("DatabaseSett
 
 ---
 
-## **3. カスタム設定**
+### **3. カスタム設定**
 ```json
 {
   "CustomSettings": {
