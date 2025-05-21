@@ -3,6 +3,7 @@
 VB.NET 2022  
 Framework: Net9.0  
 
+# プロジェクトにDIコンテナを構成してフォームを表示するまでの手順
 # 目的  
 * VB.Net でDIコンテナ実装手順の確立
 * Net9 環境でプロジェクト構築手順の確立
@@ -28,7 +29,7 @@ Framework: Net9.0
 ---
 
 # 手順詳細
-## 1. NuGetパッケージの追加
+## 手順1. NuGetパッケージの追加
 必要なパッケージをインストールします。  
 ```sh
 dotnet add package Microsoft.Extensions.Configuration
@@ -40,7 +41,7 @@ dotnet add package NLog.Extensions.Logging
 
 ---
 
-## 2.  `Sub Main()` メソッドを実装した `Program.vb` スタートアップオブジェクトファイルの作成
+## 手順2.  `Sub Main()` メソッドを実装した `Program.vb` スタートアップオブジェクトファイルの作成
 ```vb.net
 Imports System.IO
 Imports Microsoft.Extensions.Configuration
@@ -100,19 +101,19 @@ End Module
 
 ---
 
-## 3. プロジェクトファイル `～.vbproj` の修正
+## 手順3. プロジェクトファイル `～.vbproj` の修正
 以下を参照  
 [VB.NETでスタートアップを Main() にする方法](https://github.com/tsukimisoba/Blog/wiki/(VB.Net)VB.NET%E3%81%A7%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E3%82%92-Main()-%E3%81%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95#vbnet%E3%81%A7%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E3%82%92-main-%E3%81%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
 
 ---
 
-## 4. プロジェクトのスタートアップ を `Sub Main()` へ変更
+## 手順4. プロジェクトのスタートアップ を `Sub Main()` へ変更
 以下を参照  
 [VB.NETでスタートアップを Main() にする方法](https://github.com/tsukimisoba/Blog/wiki/(VB.Net)VB.NET%E3%81%A7%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E3%82%92-Main()-%E3%81%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95#vbnet%E3%81%A7%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E3%82%92-main-%E3%81%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
 
 ---
 
-## 5. `appsettings.json` の作成
+## 手順5. `appsettings.json` の作成
 ```json
 {
   "CustomSettings": {
@@ -125,7 +126,7 @@ End Module
 
 ---
 
-## 6. CustomSettingクラス の作成
+## 手順6. CustomSettingクラス の作成
 
 ```vb.net
 Public Class CustomSettings
@@ -137,7 +138,7 @@ End Class
 
 ---
 
-## 7. Form1へのDIコンテナ実装
+## 手順7. Form1へのDIコンテナ実装
 
 ```vb.net
 Imports Microsoft.Extensions.Logging
@@ -183,7 +184,7 @@ End Class
 
 ---
 
-## 8. Form2への実装
+## 手順8. Form2への実装
 ```vb.net
 Imports Microsoft.Extensions.Logging
 Imports Microsoft.Extensions.DependencyInjection
