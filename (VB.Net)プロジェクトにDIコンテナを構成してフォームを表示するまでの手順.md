@@ -27,7 +27,6 @@ Framework: Net9.0
 │   └── appsettings.json
 └── Program.vb        # アプリケーションのエントリーポイント
 ```
-
 ## 手順  
 1.  NuGetパッケージの追加
 2.  `Sub Main()` メソッドを実装した `Program.vb` スタートアップオブジェクトファイルの作成
@@ -58,57 +57,66 @@ dotnet add package NLog.Extensions.Logging
 
 ### 手順2.  `Sub Main()` メソッドを実装した `Program.vb` スタートアップオブジェクトファイルの作成
 ```vb.net
-Imports System.IO
 Imports Microsoft.Extensions.Configuration
-Imports Microsoft.Extensions.DependencyInjection
-Imports NLog.Extensions.Logging
+Imports NLog
+Imports NLog.Config
 Imports NLog.Targets
+
 Module Program
+    ''' <summary>
+    ''' アプリケーションのメインエントリーポイント
+    ''' </summary>
+    <STAThread>
     Sub Main()
-        ' DIコンテナの作成
-        Dim services As New ServiceCollection()
+        ' Windows Forms アプリケーションの初期化
+        Application.EnableVisualStyles()
+        Application.SetCompatibleTextRenderingDefault(False)
 
-        ' == 設定ファイルの読み込み ==
-        Dim configBuilder As New ConfigurationBuilder()
-        configBuilder.SetBasePath(Directory.GetCurrentDirectory())
-        configBuilder.AddJsonFile("appsettings.json", optional:=True, reloadOnChange:=True)
-        Dim configuration As IConfiguration = configBuilder.Build()
-        ' == 設定ファイルの読み込みここまで ==
+        ' NLog の初期化
+        InitializeNLog()
 
-        ' == NLogの設定 ==
-        ' 設定データをModelにマッピング
-        Dim customSettings As New CustomSettings() With {
-            .NlogFilePath = configuration.GetValue(Of String)("CustomSettings:NlogFilePath"),
-            .NlogLevel = configuration.GetValue(Of String)("CustomSettings:NlogLevel"),
-            .NlogLayout = configuration.GetValue(Of String)("CustomSettings:NlogLayout")
+        ' DIコンテナの初期化
+        ApplicationContext.Initialize()
+
+        Try
+            ' メインフォームの取得と実行
+            Dim formController As FormController = ApplicationContext.GetRequiredServiceByTypeString("FormController")
+            Application.Run(formController.ShowForm("Mainform"))
+        Finally
+            ApplicationContext.Cleanup()
+        End Try
+    End Sub
+
+    ''' <summary>
+    ''' NLogを初期化します
+    ''' </summary>
+    Private Sub InitializeNLog()
+        ' 設定ファイルの読み込み
+        Dim configuration As IConfiguration = New ConfigurationBuilder() _
+            .SetBasePath(AppDomain.CurrentDomain.BaseDirectory) _
+            .AddJsonFile("Config\\appsettings.json", optional:=False, reloadOnChange:=True) _
+            .Build()
+
+        ' AppSettings の設定
+        Dim appSettings As New AppSettings()
+        appSettings.NlogFilePath = configuration("NlogSettings:NlogFilePath")
+        appSettings.NlogLevel = configuration("NlogSettings:NlogLevel")
+        appSettings.NlogLayout = configuration("NlogSettings:NlogLayout")
+
+        Dim config As New LoggingConfiguration()
+
+        ' ファイルターゲットの設定
+        Dim fileTarget As New FileTarget("fileTarget") With {
+            .FileName = appSettings.NlogFilePath,
+            .Layout = appSettings.NlogLayout
         }
 
-        Dim nlogconfig As New NLog.Config.LoggingConfiguration()
-        ' ファイル出力の設定
-        Dim fileTarget As New FileTarget("logfile") With {
-            .FileName = customSettings.NlogFilePath,
-            .Layout = customSettings.NlogLayout
-        }
+        ' ログレベルの設定
+        Dim logLevel As LogLevel = LogLevel.FromString(appSettings.NlogLevel)
+        config.AddRule(logLevel, LogLevel.Fatal, fileTarget)
 
-        ' ルールの追加
-        nlogconfig.AddRule(NLog.LogLevel.Info, NLog.LogLevel.Fatal, fileTarget)
-        services.AddLogging(Sub(builder)
-                                builder.AddNLog(nlogconfig)
-                            End Sub)
-        ' == NLogの設定ここまで ==
-
-        ' == DIコンテナの設定 ==
-        ' DIコンテナに登録
-        services.AddSingleton(customSettings)
-        ' フォームの登録
-        services.AddTransient(Of Form1)()
-        services.AddTransient(Of Form2)()
-        ' == DIコンテナの設定ここまで ==
-        ' サービスプロバイダの作成
-        Dim provider As IServiceProvider = services.BuildServiceProvider()
-
-        ' フォームの起動
-        Application.Run(provider.GetService(Of Form1)())
+        ' NLogに設定を適用
+        LogManager.Configuration = config
     End Sub
 
 End Module
