@@ -30,6 +30,14 @@ Framework: Net9.0
 │   └── AppSettings.vb
 └── Program.vb        # アプリケーションのエントリーポイント
 ```
+
+---
+
+## シーケンス図
+
+
+---
+
 ## 手順
 1. NuGetパッケージの追加
 2.  `Sub Main()` メソッドを実装した `Program.vb` スタートアップオブジェクトファイルの作成
