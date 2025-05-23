@@ -1,4 +1,4 @@
-2025/05/21 記載  
+2025/05/23 記載  
 環境: Windows 11  
 VB.NET 2022  
 Framework: Net9.0  
@@ -15,30 +15,36 @@ Framework: Net9.0
 
 ## 構成図
 ```
-/myapp
-├── /Controllers      # コントローラー（リクエスト処理）※今回無
-├── /Models           # モデル（データ管理）
-│   └── CustomSettings.vb
-├── /Views            # ビュー（UI表示）
-│   ├── Form1.vb
-│   └── Form2.vb
-├── /Services         # ビジネスロジック（サービス層）※今回無
+/MainApp
+├── /Controllers      # コントローラー
+│   ├── FormController.vb
+│   └── IFormController.vb
+├── /Models           # モデル
+├── /Views            # ビュー
+│   ├── Mainform.vb
+│   └── Subform.vb
+├── /Services         # ビジネスロジック
+│   └── ApplicationContext.vb
 ├── /Config           # 設定ファイル（環境設定など）
-│   └── appsettings.json
+│   ├── appsettings.json
+│   └── AppSettings.vb
 └── Program.vb        # アプリケーションのエントリーポイント
 ```
-## 手順  
-1.  NuGetパッケージの追加
+## 手順
+1. NuGetパッケージの追加
 2.  `Sub Main()` メソッドを実装した `Program.vb` スタートアップオブジェクトファイルの作成
 3. プロジェクトファイル `～.vbproj` の修正
 4. プロジェクトのスタートアップ を `Sub Main()` へ変更
-5. `appsettings.json` の作成
-6. CustomSettingクラス の作成
-7. Form1への実装
-8. Form2への実装
-9. テストプロジェクトの作成
-10. 単体テストロジックの作成
-11. 単体テストの実施
+5.  DIコンテナ制御クラス `ApplicationContext` クラスの実装
+6. `appsettings.json` の作成
+7. AppSettingsクラス の実装
+8. IFormController インタフェースの実装
+9. FormController の実装
+10. メインフォーム( `Mainform` ) の実装
+11. サブフォーム( `SubForm` ) の実装
+12. テストプロジェクトの作成
+13. 単体テストロジックの作成
+14. 単体テストの実施
 
 ---
 
@@ -136,11 +142,67 @@ End Module
 
 ---
 
-### 手順5. `appsettings.json` の作成
+### 手順5.  DIコンテナ制御クラス `ApplicationContext` クラスの実装
+```vb.net
+Imports System.Reflection
+Imports Microsoft.Extensions.DependencyInjection
+
+Public Class ApplicationContext
+    Private Shared _serviceProvider As ServiceProvider
+    ''' <summary>
+    ''' サービスプロバイダ
+    ''' </summary>
+    ''' <returns>サービスプロバイダ</returns>
+    Public Shared ReadOnly Property ServiceProvider As IServiceProvider
+        Get
+            Return _serviceProvider
+        End Get
+    End Property
+    ''' <summary>
+    ''' 初期化
+    ''' </summary>
+    Public Shared Sub Initialize()
+        Dim services As New ServiceCollection()
+
+        ' AppSettings をシングルトンとして登録
+        services.AddSingleton(Of AppSettings)
+
+        ' サービス登録
+        services.AddSingleton(Of FormController)()
+        ' フォーム登録
+        services.AddTransient(Of Mainform)()
+        services.AddTransient(Of Subform)()
+
+        _serviceProvider = services.BuildServiceProvider()
+    End Sub
+
+    ''' <summary>
+    ''' 型名でサービスの取得
+    ''' </summary>
+    ''' <param name="typeName">型名</param>
+    ''' <returns></returns>
+    Public Shared Function GetRequiredServiceByTypeString(typeName As String) As Object
+        Dim targetType As Type = Assembly.GetExecutingAssembly().GetType("MainApp." + typeName)
+        Return ApplicationContext.ServiceProvider.GetRequiredService(targetType)
+    End Function
+
+    ''' <summary>
+    ''' サービスプロバイダのクリーンアップ
+    ''' </summary>
+    Public Shared Sub Cleanup()
+        _serviceProvider?.Dispose()
+    End Sub
+
+End Class
+```
+
+---
+
+### 手順6. `appsettings.json` の作成
 ```json
 {
-  "CustomSettings": {
-    "NlogFilePath": "W:\\Nlog\\Applog_${shortdate}.log",
+  "NlogSettings": {
+    "NlogFilePath": "${basedir}\\log\\Applog_${shortdate}.log",
     "NlogLevel": "Info",
     "NlogLayout": "${longdate}|${level:uppercase=true}|${message}"
   }
@@ -149,92 +211,201 @@ End Module
 
 ---
 
-### 手順6. CustomSettingクラス の作成
+### 手順7. AppSettingsクラス の実装
 
 ```vb.net
-Public Class CustomSettings
+''' <summary>
+''' アプリケーション設定を管理するクラス
+''' </summary>
+Public Class AppSettings
+    ''' <summary>
+    ''' NLogのログファイルパス
+    ''' </summary>
     Public Property NlogFilePath As String
+
+    ''' <summary>
+    ''' NLogのログレベル
+    ''' </summary>
     Public Property NlogLevel As String
+
+    ''' <summary>
+    ''' NLogのログレイアウト
+    ''' </summary>
     Public Property NlogLayout As String
+
 End Class
 ```
 
 ---
 
-### 手順7. Form1へのDIコンテナ実装
-
+### 手順8. IFormController インタフェースの実装
 ```vb.net
-Imports Microsoft.Extensions.Logging
-Imports Microsoft.Extensions.DependencyInjection
-Public Class Form1
-    Private ReadOnly _logger As ILogger(Of Form1)
-    Private ReadOnly _provider As IServiceProvider
-    Private WithEvents btnToForm2 As New Button()
+''' <summary>
+''' フォーム制御用インターフェース
+''' </summary>
+Public Interface IFormController
 
-    ' DIコンテナからILoggerを受け取る
-    ' DIコンテナから IServiceProvider を受け取る
-    Public Sub New(logger As ILogger(Of Form1),
-                   provider As IServiceProvider)
-        InitializeComponent()
-        _provider = provider
-        _logger = logger
-        _logger.LogInformation("Form1が初期化されました。")
+    ''' <summary>
+    ''' フォームを表示します
+    ''' </summary>
+    Function ShowForm(Optional ByVal formName As String = "") As Form
 
-        ' 「Form2へ」ボタンの設定
-        btnToForm2.Text = "Form2へ"
-        btnToForm2.Size = New Size(100, 30)
-        btnToForm2.Location = New Point(50, 50)
-        Me.Controls.Add(btnToForm2)
+    ''' <summary>
+    ''' フォームを非表示にします
+    ''' </summary>
+    Sub HideForm(Optional ByVal formName As String = "")
+
+    ''' <summary>
+    ''' フォームを表示します
+    ''' </summary>
+    Sub ShowNextForm(nextFormName As String)
+
+    ''' <summary>
+    ''' フォームを表示します
+    ''' </summary>
+    Sub ShowBackForm()
+End Interface
+```
+
+---
+
+### 手順9. FormController の実装
+```vb.net
+Imports NLog
+
+''' <summary>
+''' フォーム制御を管理するクラス
+''' </summary>
+Public Class FormController
+    Implements IFormController
+
+    Private ReadOnly _logger As Logger
+
+    Private _beginFormName As String
+    Private _viewFormName As String
+    Private _viewForm As Form
+
+    Public ReadOnly Property ViewForm As Form
+        Get
+            Return _viewForm
+        End Get
+    End Property
+
+    ''' <summary>
+    ''' FormControllerクラスのコンストラクタ
+    ''' </summary>
+    ''' <param name="mainForm">メインフォーム</param>
+    ''' <param name="subForm">サブフォーム</param>
+    Public Sub New()
+        _logger = LogManager.GetCurrentClassLogger()
     End Sub
 
-    Public Function TestAdd(a As Integer, b As Integer) As Integer
-        Return a + b
+    ''' <summary>
+    ''' フォームを表示します
+    ''' </summary>
+    Public Function ShowForm(Optional ByVal formName As String = "") As Form Implements IFormController.ShowForm
+        _viewForm = GetTargetForm(formName)
+        _logger.Info(_viewFormName + "を表示します")
+        _viewForm.Show()
+        Return _viewForm
     End Function
 
-    ' ExportInfoLogメソッド: 指定された文字列をログ出力
-    Public Sub ExportInfoLog(ByVal message As String)
-        _logger.LogInformation($"ログ出力: {message}")
+    ''' <summary>
+    ''' フォームを非表示にします
+    ''' </summary>
+    Public Sub HideForm(Optional ByVal formName As String = "") Implements IFormController.HideForm
+        _viewForm = GetTargetForm(formName)
+        _logger.Info(_viewFormName + "を非表示にします")
+        _viewForm.Hide()
     End Sub
 
-    ' 「Form2へ」ボタンのクリックイベント
-    Private Sub btnToForm2_Click(sender As Object, e As EventArgs) Handles btnToForm2.Click
-        Dim form2 As Form2 = _provider.GetService(Of Form2)()
-        form2.Show()
-        Me.Hide() ' Form1 を非表示にする
+    ''' <summary>
+    ''' フォームを遷移する
+    ''' </summary>
+    ''' <param name="nextFormName"></param>
+    Public Sub ShowNextForm(nextFormName As String) Implements IFormController.ShowNextForm
+        _beginFormName = _viewFormName
+        _logger.Info(nextFormName + "を表示します")
+        HideForm()
+        ShowForm(nextFormName)
     End Sub
+
+    ''' <summary>
+    ''' 前画面に戻る
+    ''' </summary>
+    Public Sub ShowBackForm() Implements IFormController.ShowBackForm
+        _logger.Info(_beginFormName + "を表示します")
+        HideForm()
+        ShowForm(_beginFormName)
+    End Sub
+
+    Private Function GetTargetForm(formName As String) As Form
+        If String.IsNullOrEmpty(formName) Then
+            If _viewForm IsNot Nothing Then
+                Return _viewForm
+            Else
+                Return Nothing
+            End If
+        End If
+        _viewFormName = formName
+        Return DirectCast(ApplicationContext.GetRequiredServiceByTypeString(formName), Form)
+    End Function
 End Class
 ```
 
 ---
 
-### 手順8. Form2への実装
+### 手順10. メインフォーム( `Mainform` ) の実装
+
 ```vb.net
-Imports Microsoft.Extensions.Logging
-Imports Microsoft.Extensions.DependencyInjection
-Public Class Form2
-    Private ReadOnly _logger As ILogger(Of Form2)
-    Private ReadOnly _provider As IServiceProvider
-    Private WithEvents btnBack As New Button()
+''' <summary>
+''' メインフォームクラス
+''' </summary>
+Public Class MainForm
+    Private ReadOnly _formController As IFormController
 
-    ' DIコンテナから IServiceProvider を受け取る
-    Public Sub New(logger As ILogger(Of Form2),
-                   provider As IServiceProvider)
+    ''' <summary>
+    ''' MainFormクラスのコンストラクタ
+    ''' </summary>
+    ''' <param name="formController">フォームコントローラー</param>
+    Public Sub New()
+        _formController = ApplicationContext.GetRequiredServiceByTypeString("FormController")
         InitializeComponent()
-        _provider = provider
-
-        ' 「戻る」ボタンの設定
-        btnBack.Text = "戻る"
-        btnBack.Size = New Size(100, 30)
-        btnBack.Location = New Point(50, 50)
-        Me.Controls.Add(btnBack)
     End Sub
 
-    ' 「戻る」ボタンのクリックイベント
-    Private Sub btnBack_Click(sender As Object, e As EventArgs) Handles btnBack.Click
-        Dim form1 As Form1 = _provider.GetService(Of Form1)()
-        form1.Show()
-        Me.Hide() ' Form2 を非表示にする
+    Private Sub ButtonToSubForm_Click(sender As Object, e As EventArgs) Handles ButtonToSubForm.Click
+        _formController.ShowNextForm("Subform")
     End Sub
+
+End Class
+```
+
+---
+
+### 手順11. サブフォーム( `SubForm` ) の実装
+```vb.net
+''' <summary>
+''' サブフォームクラス
+''' </summary>
+Public Class SubForm
+    Private ReadOnly _formController As IFormController
+
+    ''' <summary>
+    ''' SubFormクラスのコンストラクタ
+    ''' </summary>
+    ''' <param name="formController">フォームコントローラー</param>
+    Public Sub New()
+        _formController = ApplicationContext.GetRequiredServiceByTypeString("FormController")
+        InitializeComponent()
+    End Sub
+
+    ''' <summary>
+    ''' 戻るボタンクリックイベント
+    ''' </summary>
+    Private Sub ButtonBack_Click(sender As Object, e As EventArgs) Handles ButtonBack.Click
+        _formController.ShowBackForm()
+    End Sub
+
 End Class
 ```
 
