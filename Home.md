@@ -70,6 +70,6 @@
 
 ## 9. LINE 関連  
 
-* 2025/05/28 []()
+* 2025/05/28 [LINE で使用できる記法（書式設定）](https://github.com/tsukimisoba/Blog/wiki/(LINE)LINE-%E3%81%A7%E4%BD%BF%E7%94%A8%E3%81%A7%E3%81%8D%E3%82%8B%E8%A8%98%E6%B3%95%EF%BC%88%E6%9B%B8%E5%BC%8F%E8%A8%AD%E5%AE%9A%EF%BC%89)
 
 
