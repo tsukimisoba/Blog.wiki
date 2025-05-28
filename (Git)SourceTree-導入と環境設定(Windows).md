@@ -92,7 +92,7 @@ SourceTree では **Git Flow** を簡単に設定可能：
 ---
 
 ## **まとめ**
-SourceTree を Windows 11 に導入する手順は以下の通り：
+SourceTree を導入する手順は以下の通り：
 1. **Git for Windows をインストール**
 2. **SourceTree をダウンロード・インストール**
 3. **初期設定（Git のパス確認、SSH キー設定）**
