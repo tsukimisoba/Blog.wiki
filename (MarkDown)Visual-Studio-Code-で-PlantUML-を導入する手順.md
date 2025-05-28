@@ -1,3 +1,4 @@
+2025/05/28 記載  
 Visual Studio Code で PlantUML を導入する手順を、説明します。
 
 ### 1. PlantUML 拡張機能のインストール
