@@ -21,7 +21,7 @@
 
 * 2025/05/28 [VisualSVN Server 概要](https://github.com/tsukimisoba/Blog/wiki/(SVN)VisualSVN-Server-%E6%A6%82%E8%A6%81)
 
-* 2025/05/28 [VisualSVN Server導入手順(個人向け)](VisualSVN Server導入手順(個人向け))
+* 2025/05/28 [VisualSVN Server導入手順(個人向け)](https://github.com/tsukimisoba/Blog/wiki/(SVN)VisualSVN-Server%E5%B0%8E%E5%85%A5%E6%89%8B%E9%A0%86(%E5%80%8B%E4%BA%BA%E5%90%91%E3%81%91))
 
 * 2025/05/28 [TortoiseSVN セットアップ手順](https://github.com/tsukimisoba/Blog/wiki/(SVN)TortoiseSVN-%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86)
 
