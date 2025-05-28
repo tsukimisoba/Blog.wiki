@@ -27,7 +27,7 @@
 
 ## 4. Git関連  
 
-* 2025/05/21 [Gitのブランチ命名規約](https://github.com/tsukimisoba/Blog/wiki/(Git)Git%E3%81%AE%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E5%91%BD%E5%90%8D%E8%A6%8F%E7%B4%84)
+* 2025/05/28 [Gitのブランチ命名規約](https://github.com/tsukimisoba/Blog/wiki/(Git)Git%E3%81%AE%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E5%91%BD%E5%90%8D%E8%A6%8F%E7%B4%84)
 
 ## 5. GitHub関連  
 
@@ -43,5 +43,6 @@
 
 * 2025/05/28 [Visual Studio Code で Markdown を記述する環境設定](https://github.com/tsukimisoba/Blog/wiki/(Markdown)Visual-Studio-Code-%E3%81%A7-Markdown-%E3%82%92%E8%A8%98%E8%BF%B0%E3%81%99%E3%82%8B%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A)
 
-* 2025/05/28 []()
+* 2025/05/28 [Visual Studio Code で PlantUML を導入する手順](https://github.com/tsukimisoba/Blog/wiki/(MarkDown)Visual-Studio-Code-%E3%81%A7-PlantUML-%E3%82%92%E5%B0%8E%E5%85%A5%E3%81%99%E3%82%8B%E6%89%8B%E9%A0%86)
 
+* 2025/05/28 []()
