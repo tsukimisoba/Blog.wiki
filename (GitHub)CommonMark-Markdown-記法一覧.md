@@ -184,4 +184,4 @@ CommonMark Markdownでは、一部のHTMLタグを使用できます。
 ### **参考情報**
 詳細な記法については、[RedmineのMarkdown記法ガイド](https://redmine.jp/tech_note/markdown/)や[CommonMark公式ドキュメント](https://bing.com/search?q=CommonMark+Markdown+%e8%a8%98%e6%b3%95)を参照してください。
 
-この記法を活用すれば、RedmineやGitHubなどで効率的にドキュメントを作成できます。試してみてください！
+この記法を活用すれば、RedmineやGitHubなどで効率的にドキュメントを作成できます。
