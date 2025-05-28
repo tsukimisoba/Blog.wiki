@@ -1,15 +1,58 @@
 2025/05/28記載  
-VB.NET における `Interface` の最適な例として、`Microsoft.Extensions.DependencyInjection` を活用した設計を紹介します。  
-これは **依存性注入（DI）を用いて疎結合なアーキテクチャ** を実現し、コードの柔軟性とテストのしやすさを向上させます。
+VB.NET における Interface の例 
+- VB.NETで記述
+- NET9.0を使用
+- スタートアップオブジェクトは Sub Main()
+- ConfigurationBuilder() は Microsoft.Extensions.Configuration を使用
+- DIコンテナは Microsoft.Extensions.DependencyInjectionを使用 
+- DIコンテナの設定は Sub Main() に記述
+- DIコンテナ内で ConsoleLogger と FileLogger を appsettings.json のデータで切り替えられる
+- Logger は Nlog を使用
+- NLog.config を appsettings.json に統合
 
 ---
 
-## **1. シナリオ**
-例えば、**ログ管理の仕組み** を `Interface` を使って設計し、異なるログ実装を簡単に切り替えられるようにします。
+## **1. `appsettings.json` の設定**
+まず、`appsettings.json` にログの種類と NLog の設定を統合します。
+
+```json
+{
+  "Logging": {
+    "Type": "ConsoleLogger",
+    "NLog": {
+      "internalLogFile": "logs/internal.log",
+      "targets": {
+        "logfile": {
+          "type": "File",
+          "fileName": "logs/app.log",
+          "layout": "${longdate}|${level}|${message}"
+        },
+        "logconsole": {
+          "type": "Console",
+          "layout": "${longdate}|${level}|${message}"
+        }
+      },
+      "rules": [
+        {
+          "logger": "ConsoleLogger",
+          "minlevel": "Info",
+          "writeTo": "logconsole"
+        },
+        {
+          "logger": "FileLogger",
+          "minlevel": "Info",
+          "writeTo": "logfile"
+        }
+      ]
+    }
+  }
+}
+```
+この `"Logging:Type"` の値を変更することで、`ConsoleLogger` と `FileLogger` を切り替えられるようにします。
 
 ---
 
-## **2. インターフェースの定義**
+## **2. `ILogger` インターフェースの定義**
 共通のログ出力メソッドを持つ `ILogger` インターフェースを定義します。
 
 ```vb.net
@@ -18,94 +61,128 @@ Public Interface ILogger
 End Interface
 ```
 
-このインターフェースを実装することで、異なるログ出力方法を統一できます。
-
 ---
 
-## **3. 具体的な実装**
-異なるログの種類（コンソールログ、ファイルログなど）を `ILogger` を実装して作成します。
+## **3. `ConsoleLogger` と `FileLogger` の実装**
+異なるログの種類を `ILogger` を実装して作成します。
 
-### **① コンソールログ**
+### **① ConsoleLogger**
 ```vb.net
+Imports NLog
+
 Public Class ConsoleLogger
     Implements ILogger
 
+    Private ReadOnly _logger As Logger = LogManager.GetLogger("ConsoleLogger")
+
     Public Sub Log(ByVal message As String) Implements ILogger.Log
-        Console.WriteLine($"[Console] {message}")
+        _logger.Info($"[Console] {message}")
     End Sub
 End Class
 ```
 
-### **② ファイルログ**
+### **② FileLogger**
 ```vb.net
+Imports NLog
+
 Public Class FileLogger
     Implements ILogger
 
+    Private ReadOnly _logger As Logger = LogManager.GetLogger("FileLogger")
+
     Public Sub Log(ByVal message As String) Implements ILogger.Log
-        System.IO.File.AppendAllText("log.txt", $"[File] {message}{Environment.NewLine}")
+        _logger.Info($"[File] {message}")
     End Sub
 End Class
 ```
 
-このように、異なるログ出力方法を `ILogger` を介して統一できます。
-
 ---
 
-## **4. DI コンテナを使用した依存性注入**
-`Microsoft.Extensions.DependencyInjection` を使用して、`ILogger` の具体的な実装を **DI コンテナで管理** します。
+## **4. DI コンテナのセットアップ**
+`Microsoft.Extensions.DependencyInjection` を使用して、`appsettings.json` の設定に基づいて `ILogger` の実装を切り替えます。
 
-### **① DI コンテナのセットアップ**
 ```vb.net
 Imports Microsoft.Extensions.DependencyInjection
+Imports Microsoft.Extensions.Configuration
+Imports NLog
+Imports NLog.Config
+Imports NLog.Targets
 
-Dim services As New ServiceCollection()
-services.AddSingleton(Of ILogger, ConsoleLogger)() ' ConsoleLogger を登録
+Module Program
+    Sub Main()
+        ' 設定ファイルの読み込み
+        Dim config As IConfiguration = New ConfigurationBuilder() _
+            .SetBasePath(AppDomain.CurrentDomain.BaseDirectory) _
+            .AddJsonFile("appsettings.json", optional:=False, reloadOnChange:=True) _
+            .Build()
 
-Dim serviceProvider As IServiceProvider = services.BuildServiceProvider()
-Dim logger As ILogger = serviceProvider.GetService(Of ILogger)()
-logger.Log("アプリケーション開始")
+        ' NLog の設定を appsettings.json から適用
+        Dim nlogConfig As New LoggingConfiguration()
+        Dim nlogSettings = config.GetSection("Logging:NLog")
+
+        ' ファイルログの設定
+        Dim fileTarget As New FileTarget("logfile") With {
+            .FileName = nlogSettings.GetSection("targets:logfile:fileName").Value,
+            .Layout = nlogSettings.GetSection("targets:logfile:layout").Value
+        }
+        nlogConfig.AddTarget(fileTarget)
+
+        ' コンソールログの設定
+        Dim consoleTarget As New ConsoleTarget("logconsole") With {
+            .Layout = nlogSettings.GetSection("targets:logconsole:layout").Value
+        }
+        nlogConfig.AddTarget(consoleTarget)
+
+        ' ログルールの設定
+        Dim rules = nlogSettings.GetSection("rules").GetChildren()
+        For Each rule In rules
+            Dim loggerName = rule.GetSection("logger").Value
+            Dim minLevel = LogLevel.FromString(rule.GetSection("minlevel").Value)
+            Dim writeTo = rule.GetSection("writeTo").Value
+            nlogConfig.AddRule(minLevel, LogLevel.Fatal, writeTo, loggerName)
+        Next
+
+        LogManager.Configuration = nlogConfig
+
+        ' DI コンテナのセットアップ
+        Dim services As New ServiceCollection()
+
+        ' appsettings.json の設定に基づいて ILogger の実装を選択
+        Dim loggerType As String = config.GetSection("Logging:Type").Value
+
+        If loggerType = "ConsoleLogger" Then
+            services.AddSingleton(Of ILogger, ConsoleLogger)()
+        ElseIf loggerType = "FileLogger" Then
+            services.AddSingleton(Of ILogger, FileLogger)()
+        Else
+            Throw New Exception("無効なロガータイプが設定されています")
+        End If
+
+        ' DI コンテナの構築
+        Dim serviceProvider As IServiceProvider = services.BuildServiceProvider()
+
+        ' ロガーの取得と使用
+        Dim logger As ILogger = serviceProvider.GetService(Of ILogger)()
+        logger.Log("アプリケーション開始")
+    End Sub
+End Module
 ```
-
-この設定により、`ILogger` の実装を **DI コンテナを通じて取得** できるようになります。
 
 ---
 
-## **5. DI コンテナを活用するメリット**
-| メリット | 説明 |
-|---------|------|
-| **疎結合な設計** | 依存関係を削減し、実装の変更が容易 |
-| **テストが容易** | `Moq` などを使ってモックを活用したテストが可能 |
-| **コードの再利用性向上** | 汎用的なインターフェースを使うことで、異なる実装を簡単に追加可能 |
-| **柔軟な拡張** | DI コンテナに異なる実装を登録するだけで、処理を簡単に変更可能 |
+## **5. 仕組みの説明**
+1. `appsettings.json` の `"Logging:Type"` の値を取得
+2. `ConsoleLogger` または `FileLogger` を DI コンテナに登録
+3. `ILogger` のインスタンスを取得し、ログ出力を実行
+4. `NLog` の設定を `appsettings.json` から読み込み、ログの出力先を設定
+
+この方法により、**設定ファイルを変更するだけでログの種類を切り替え** られます。
 
 ---
 
-## **6. 応用例**
-### **① ユニットテスト用のモック**
-`Moq` を活用し、依存関係のテストを容易にします。
-```vb.net
-Dim mockLogger = New Mock(Of ILogger)()
-mockLogger.Setup(Sub(x) x.Log(It.IsAny(Of String))).Verifiable()
-```
-この方法により、`ILogger` の実装なしでテストを行えます。
-
-### **② `appsettings.json` を用いた DI 設定**
-設定ファイルを活用し、ログの種類を変更することも可能です。
-```json
-{
-  "Logging": {
-    "Type": "FileLogger"
-  }
-}
-```
-DI コンテナの設定を読み込み、**動的に `ILogger` の実装を切り替え** られます。
-
----
-
-## **7. まとめ**
-VB.NET における `Interface` の最適な活用例として：
-1. **ILogger インターフェースを設計**
-2. **異なる実装（ConsoleLogger / FileLogger）を作成**
-3. **Microsoft.Extensions.DependencyInjection で DI コンテナを活用**
-4. **Moq を用いたユニットテスト**
-5. **appsettings.json を利用した動的な設定**
+## **6. まとめ**
+この設計により：
+- `.NET 9.0` で `Microsoft.Extensions.DependencyInjection` を活用
+- `appsettings.json` の `"Logging:Type"` を変更するだけで `ConsoleLogger` と `FileLogger` を切り替え可能
+- `NLog` を使用してログ管理を実現
+- `appsettings.json` に `NLog.config` の設定を統合し、柔軟なログ管理を実現
