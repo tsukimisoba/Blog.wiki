@@ -45,4 +45,6 @@
 
 * 2025/05/28 [Visual Studio Code で PlantUML を導入する手順](https://github.com/tsukimisoba/Blog/wiki/(MarkDown)Visual-Studio-Code-%E3%81%A7-PlantUML-%E3%82%92%E5%B0%8E%E5%85%A5%E3%81%99%E3%82%8B%E6%89%8B%E9%A0%86)
 
+* 2025/05/28 [Plant UML で作成した図の保存方法](https://github.com/tsukimisoba/Blog/wiki/(MarkDown)Plant-UML-%E3%81%A7%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E5%9B%B3%E3%81%AE%E4%BF%9D%E5%AD%98%E6%96%B9%E6%B3%95)
+
 * 2025/05/28 []()
