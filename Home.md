@@ -35,6 +35,8 @@
 
 * 2025/05/28 [CommonMark Markdown 記法一覧](https://github.com/tsukimisoba/Blog/wiki/(GitHub)CommonMark-Markdown-%E8%A8%98%E6%B3%95%E4%B8%80%E8%A6%A7)
 
+* 2025/05/28 [GitHubへのアップロード時のファイルサイズ制限](https://github.com/tsukimisoba/Blog/wiki/(GitHub)GitHub%E3%81%B8%E3%81%AE%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89%E6%99%82%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%B5%E3%82%A4%E3%82%BA%E5%88%B6%E9%99%90)
+
 * 2025/05/28 []()
 
 
