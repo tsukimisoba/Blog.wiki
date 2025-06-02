@@ -1,3 +1,4 @@
+2025/06/03 記載
 Visual Studio で **CodeLens** を使用するには、以下の手順を実行します：
 
 ### **CodeLens の有効化**
