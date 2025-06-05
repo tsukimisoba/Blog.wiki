@@ -41,4 +41,4 @@ deactivate ButtonB
 @enduml
 ```
 
-![TEST](https://github.com/tsukimisoba/Blog/wiki/images/TEST.svg)
+![TEST](https://github.com/tsukimisoba/Blog/wiki/images/(PlantUML)TEST.svg)
