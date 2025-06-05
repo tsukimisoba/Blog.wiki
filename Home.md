@@ -11,6 +11,10 @@
 
 * 2025/05/28 [DIコンテナとInterfaceの使用例](https://github.com/tsukimisoba/Blog/wiki/(VB.NET)DI%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E3%81%A8Interface%E3%81%AE%E4%BD%BF%E7%94%A8%E4%BE%8B)
 
+* 2025/06/02 [XmlEnum の記載について](https://github.com/tsukimisoba/Blog/wiki/(VB.NET)XmlEnum-%E3%81%AE%E8%A8%98%E8%BC%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+
+* 2025/06/03 [CodeLensについて](https://github.com/tsukimisoba/Blog/wiki/(VB.NET)-CodeLens%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+
 ## 2. COBOL関連  
 * 2025/05/21 [COBOLと「2025年の崖問題」](https://github.com/tsukimisoba/Blog/wiki/(COBOL)-COBOL%E3%81%A8%E3%80%8C2025%E5%B9%B4%E3%81%AE%E5%B4%96%E5%95%8F%E9%A1%8C%E3%80%8D#cobol%E3%81%A82025%E5%B9%B4%E3%81%AE%E5%B4%96%E5%95%8F%E9%A1%8C)
 
