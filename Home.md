@@ -15,6 +15,8 @@
 
 * 2025/06/03 [CodeLensについて](https://github.com/tsukimisoba/Blog/wiki/(VB.NET)-CodeLens%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
 
+* 2025/06/20 [SHIFT-JISでエンコードされたバイナリデータファイルを作成するコードについて](https://github.com/tsukimisoba/Blog/wiki/(VB.NET)SHIFT%E2%80%90JIS%E3%81%A7%E3%82%A8%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%89%E3%81%95%E3%82%8C%E3%81%9F%E3%83%90%E3%82%A4%E3%83%8A%E3%83%AA%E3%83%87%E3%83%BC%E3%82%BF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+
 ## 2. COBOL関連  
 * 2025/05/21 [COBOLと「2025年の崖問題」](https://github.com/tsukimisoba/Blog/wiki/(COBOL)-COBOL%E3%81%A8%E3%80%8C2025%E5%B9%B4%E3%81%AE%E5%B4%96%E5%95%8F%E9%A1%8C%E3%80%8D#cobol%E3%81%A82025%E5%B9%B4%E3%81%AE%E5%B4%96%E5%95%8F%E9%A1%8C)
 
