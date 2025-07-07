@@ -84,4 +84,12 @@
 
 * 2025/05/28 [LINE で使用できる記法（書式設定）](https://github.com/tsukimisoba/Blog/wiki/(LINE)LINE-%E3%81%A7%E4%BD%BF%E7%94%A8%E3%81%A7%E3%81%8D%E3%82%8B%E8%A8%98%E6%B3%95%EF%BC%88%E6%9B%B8%E5%BC%8F%E8%A8%AD%E5%AE%9A%EF%BC%89)
 
+## 11. 資料関連  
+
+* 2025/07/08 [sketchfab世界の飛行機](https://sketchfab.com/manilov.ap/models)
+* 2025/07/08 [sketchfab帝国海軍](https://sketchfab.com/max_romash/collections/ships-of-japan-2b21377745cf42c49011457d93b965fe)
+* 2025/07/08 [大日本帝国軍](https://japanese-warship.com/)
+
+
+
 
