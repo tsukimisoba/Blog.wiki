@@ -89,7 +89,7 @@
 * 2025/07/08 [sketchfab世界の飛行機](https://sketchfab.com/manilov.ap/models)
 * 2025/07/08 [sketchfab帝国海軍](https://sketchfab.com/max_romash/collections/ships-of-japan-2b21377745cf42c49011457d93b965fe)
 * 2025/07/08 [大日本帝国軍](https://japanese-warship.com/)
-
-
+* 2025/07/08 [ガルパン三面図](https://girls-und-panzer-finale.jp/mechanic/#%E5%A4%A7%E6%B4%97%E5%A5%B3%E5%AD%90%E5%AD%A6%E5%9C%92)
+* 2025/07/08 [三面図](https://www.the-blueprints.com/)
 
 
