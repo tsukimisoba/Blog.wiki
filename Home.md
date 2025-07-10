@@ -91,6 +91,6 @@
 * 2025/07/08 [大日本帝国軍](https://japanese-warship.com/)
 * 2025/07/08 [ガルパン三面図](https://girls-und-panzer-finale.jp/mechanic/#%E5%A4%A7%E6%B4%97%E5%A5%B3%E5%AD%90%E5%AD%A6%E5%9C%92)
 * 2025/07/08 [三面図](https://www.the-blueprints.com/)
-* 2025/07/08 [護衛艦「かが」F-35B艦上運用試験](https://www.youtube.com/watch?v=1XvWFnzM8vE)
-
+* 2025/07/10 [護衛艦「かが」F-35B艦上運用試験](https://www.youtube.com/watch?v=1XvWFnzM8vE)
+* 2025/07/10 [護衛艦「いずも」に米海兵隊F-35Bが初めて発着艦](https://youtu.be/Thb-US3vjYc?si=qU-V2FODunyrDsmV)
 
