@@ -94,3 +94,6 @@
 * 2025/07/10 [護衛艦「かが」F-35B艦上運用試験](https://www.youtube.com/watch?v=1XvWFnzM8vE)
 * 2025/07/10 [護衛艦「いずも」に米海兵隊F-35Bが初めて発着艦](https://youtu.be/Thb-US3vjYc?si=qU-V2FODunyrDsmV)
 
+## 12. SoftBank 関連  
+
+* 2025/07/16 [「新トクするサポート」について](https://github.com/tsukimisoba/Blog/wiki/(SoftBank)%E3%80%8C%E6%96%B0%E3%83%88%E3%82%AF%E3%81%99%E3%82%8B%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%80%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
