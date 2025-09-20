@@ -99,3 +99,7 @@
 ## 12. SoftBank 関連  
 
 * 2025/07/16 [「新トクするサポート」について](https://github.com/tsukimisoba/Blog/wiki/(SoftBank)%E3%80%8C%E6%96%B0%E3%83%88%E3%82%AF%E3%81%99%E3%82%8B%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%80%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+
+## 13.Blender 関連
+
+* 2025/09/20 [UV展開を行う](https://github.com/tsukimisoba/Blog/wiki/(Blender)UV%E5%B1%95%E9%96%8B%E3%82%92%E8%A1%8C%E3%81%86)
