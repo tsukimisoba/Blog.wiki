@@ -2,15 +2,6 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>CPU性能比較一覧</title>
-  <style>
-    body { font-family: Arial, sans-serif; line-height: 1.6; background: #f9f9f9; padding: 20px; }
-    table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
-    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
-    th { background-color: #eee; }
-    h2 { color: #333; }
-    .highlight { background-color: #dff0d8; font-weight: bold; }
-  </style>
 </head>
 <body>
 
